@@ -1,0 +1,16 @@
+#grid {
+    width: 100vh;
+    height: 100vh;
+    display: flex;
+}
+
+.row {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.gridCell {
+    border: 1px black solid;
+    flex-grow: 1;
+}
