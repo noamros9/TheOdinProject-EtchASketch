@@ -1,3 +1,7 @@
+function gridCellHoverEffect(e) {
+    e.target.classList.toggle('cell-hover');
+}
+
 function createGrid(gridDimension) {
     const grid = document.createElement("div");
     grid.id = "grid";
@@ -7,6 +11,7 @@ function createGrid(gridDimension) {
         for (let j = 0; j < gridDimension; j++) {
             const columnDiv = document.createElement("div");
             columnDiv.classList.add('gridCell');
+            columnDiv.addEventListener('mouseover', e => gridCellHoverEffect(e));
             rowDiv.appendChild(columnDiv);
         }
         grid.appendChild(rowDiv);
