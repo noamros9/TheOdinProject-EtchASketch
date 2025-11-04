@@ -1,6 +1,17 @@
-#grid {
-    width: 100vh;
+body {
     height: 100vh;
+    width: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+#grid-size-button {
+    align-content: flex-start;
+}
+
+#grid {
+    width: 100%;
+    height: 100%;
     display: flex;
 }
 
