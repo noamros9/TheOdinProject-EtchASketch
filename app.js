@@ -1,17 +1,59 @@
+let isMouseDown = false;
+
 function createGridSizeButton() {
     const gridSizeButton = document.createElement('button');
     gridSizeButton.textContent = "To Change Grid Size Press Here"
+
     gridSizeButton.addEventListener('click', () => {
         const userGridSize = prompt("Please enter the desired grid size:");
         gridSizeButton.id = "grid-size-button"
         createGrid(parseInt(userGridSize));
     })
-    document.body.prepend(gridSizeButton);
+
+    const navButtons = document.querySelector("#buttons");
+    navButtons.appendChild(gridSizeButton);
+}
+
+
+function createClearButton() {
+    const clearButton = document.createElement("button");
+    clearButton.id = "clearButton";
+    clearButton.textContent = "Clear";
+
+    clearButton.addEventListener('click', () => {
+        const gridCells = document.querySelectorAll(".gridCell");
+        gridCells.forEach((cell) => {
+            cell.classList.remove('cell-hover');
+        });
+    });
+
+    const navButtons = document.querySelector("#buttons");
+    navButtons.appendChild(clearButton);
+
+}
+
+function createNegativeButton() {
+    const negativeButton = document.createElement("button");
+    negativeButton.id = "negative";
+    negativeButton.textContent = "Negative";
+
+    negativeButton.addEventListener('click', () => {
+        const gridCells = document.querySelectorAll(".gridCell");
+        gridCells.forEach((cell) => {
+            cell.classList.toggle('cell-hover');
+        });
+    });
+
+    const navButtons = document.querySelector("#buttons");
+    navButtons.appendChild(negativeButton);
+
 }
 
 
 function gridCellHoverEffect(e) {
-    e.target.classList.toggle('cell-hover');
+    if (isMouseDown) {
+        e.target.classList.toggle('cell-hover');
+    }
 }
 
 function createGrid(gridDimension) {
@@ -28,6 +70,8 @@ function createGrid(gridDimension) {
         for (let j = 0; j < gridDimension; j++) {
             const columnDiv = document.createElement("div");
             columnDiv.classList.add('gridCell');
+            columnDiv.addEventListener('mousedown', () => { isMouseDown = true; });
+            columnDiv.addEventListener('mouseup', () => { isMouseDown = false; });
             columnDiv.addEventListener('mouseover', e => gridCellHoverEffect(e));
             rowDiv.appendChild(columnDiv);
         }
@@ -40,6 +84,8 @@ function createGrid(gridDimension) {
 function main() {
     const DEFAULT_GRID_DIMENSIOM = 16;
     createGridSizeButton();
+    createClearButton();
+    createNegativeButton();
     createGrid(DEFAULT_GRID_DIMENSIOM);
 }
 

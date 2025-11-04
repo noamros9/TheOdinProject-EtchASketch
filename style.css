@@ -5,8 +5,13 @@ body {
     flex-direction: column;
 }
 
+#buttons {
+    display: flex;
+    flex-direction: row;
+}
+
 #grid-size-button {
-    align-content: flex-start;
+    align-content: space-around;
 }
 
 #grid {
@@ -23,7 +28,7 @@ body {
 
 .gridCell {
     background-color: white;
-    border: 1px black solid;
+    border: 1px rgba(165, 156, 156, 0.783) solid;
     flex-grow: 1;
 }
 
