@@ -1,5 +1,20 @@
 let isMouseDown = false;
 
+function getRandomInteger(min, max) {
+    min = Math.ceil(min); // Ensure min is an integer
+    max = Math.floor(max); // Ensure max is an integer
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+
+function gridCellHoverEffect(e) {
+    if (isMouseDown) {
+        e.target.classList.toggle('cell-hover');
+        const rgbValue = `rgb(${getRandomInteger(0, 255)}, ${getRandomInteger(0, 255)},${getRandomInteger(0, 255)})`
+        e.target.style.backgroundColor = rgbValue;
+    }
+}
+
 function createGridSizeButton() {
     const gridSizeButton = document.createElement('button');
     gridSizeButton.textContent = "To Change Grid Size Press Here"
@@ -24,6 +39,7 @@ function createClearButton() {
         const gridCells = document.querySelectorAll(".gridCell");
         gridCells.forEach((cell) => {
             cell.classList.remove('cell-hover');
+            cell.style.backgroundColor = "white";
         });
     });
 
@@ -49,12 +65,6 @@ function createNegativeButton() {
 
 }
 
-
-function gridCellHoverEffect(e) {
-    if (isMouseDown) {
-        e.target.classList.toggle('cell-hover');
-    }
-}
 
 function createGrid(gridDimension) {
     const existingGrid = document.getElementById("grid")
